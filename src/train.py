@@ -1,4 +1,5 @@
 import argparse
+import os
 
 import torch
 from transformers import (
@@ -13,6 +14,8 @@ from peft import get_peft_model
 from src.arms import BASE_MODEL, get_arm, to_lora_config
 from src.data import build_example, load_train_subset
 from src.heartbeat import HeartbeatCallback
+
+os.environ.setdefault("WANDB_PROJECT", "tinystories_v3")
 
 
 def build_trainer(

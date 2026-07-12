@@ -18,7 +18,7 @@ python -m src.train --arm A --push   # A: q,v all layers
 python -m src.train --arm B --push   # B: q,v last-third layers
 python -m src.train --arm C --push   # C: all-linear all layers
 ```
-Metrics stream to W&B (project `tinystories_v3`); adapters push to `congthanh991/tsv3-smollm135-<arm>`.
+Metrics stream to W&B (project `tinystories_v3`); adapters push to `congthanh991/tsv3-smollm135-<arm.name>` (where `<arm.name>` is `A-qv-all`, `B-qv-last3`, or `C-alllinear`).
 
 ## Evaluate
 `run_eval` computes validation perplexity + Distinct/Self-BLEU/Flesch; `src/run_judge.py` adds the
