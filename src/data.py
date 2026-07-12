@@ -9,7 +9,7 @@ def format_context(row: dict) -> str:
 
 def build_example(row: dict, tokenizer, max_len: int = 512) -> dict:
     context = format_context(row)
-    ctx_ids = tokenizer(context)["input_ids"]  # includes BOS
+    ctx_ids = tokenizer(context)["input_ids"]
     tgt_ids = tokenizer(
         row["fable"].strip(), add_special_tokens=False
     )["input_ids"] + [tokenizer.eos_token_id]

@@ -21,12 +21,15 @@ def compute_perplexity(model, tokenizer, rows, max_len=512, device=None):
         with torch.no_grad():
             out = model(input_ids=input_ids, labels=labels)
         n = int((labels != -100).sum().item())
+        if n == 0:
+            continue
         total_loss += out.loss.item() * n
         total_tokens += n
     return perplexity_from_stats(total_loss, total_tokens)
 
 
 def generate_fables(model, tokenizer, rows, n=100, max_new_tokens=400, device=None):
+    torch.manual_seed(42)
     device = _device(model, device)
     model.to(device).eval()
     texts = []
