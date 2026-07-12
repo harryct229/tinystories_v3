@@ -1,0 +1,16 @@
+[
+  {
+    "id": "tsv3-smollm135-base",
+    "name": "SmolLM2-135M (base)",
+    "ollama": "tsv3-smollm135-base",
+    "kind": "base",
+    "desc": "tinystories_v3: pretrained SmolLM2-135M, no fine-tune (before)"
+  },
+  {
+    "id": "tsv3-smollm135-best",
+    "name": "SmolLM2-135M LoRA (best)",
+    "ollama": "tsv3-smollm135-best",
+    "kind": "finetuned",
+    "desc": "tinystories_v3: best LoRA adapter-placement config, TF1 fine-tuned (after)"
+  }
+]
