@@ -37,3 +37,14 @@ def test_evaluate_uses_injected_generate():
     fake = '{"grammar": 8, "creativity": 8, "moral_clarity": 8, "prompt_adherence": 8}'
     out = evaluate("story", "req", generate_fn=lambda p: fake)
     assert out["overall"] == 8.0
+
+
+def test_score_generations_averages_axes():
+    from src.run_judge import score_generations
+
+    fake = '{"grammar": 8, "creativity": 6, "moral_clarity": 10, "prompt_adherence": 4}'
+    pairs = [("s1", "r1"), ("s2", "r2")]
+    out = score_generations(pairs, generate_fn=lambda p: fake)
+    assert out["grammar"] == 8.0
+    assert out["overall"] == round((8 + 6 + 10 + 4) / 4, 2)
+    assert out["n"] == 2
