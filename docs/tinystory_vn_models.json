@@ -11,6 +11,6 @@
     "name": "SmolLM2-135M LoRA (best)",
     "ollama": "tsv3-smollm135-best",
     "kind": "finetuned",
-    "desc": "tinystories_v3: best LoRA adapter-placement config, TF1 fine-tuned (after)"
+    "desc": "tinystories_v3: best LoRA config = C (all-7-linear @ all 30 layers), val PPL 3.84, TF1 fine-tuned (after)"
   }
 ]
